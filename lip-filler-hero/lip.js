@@ -7,7 +7,6 @@
   const small=matchMedia('(max-width:720px)'), calm=matchMedia('(prefers-reduced-motion: reduce)');
   const $=s=>film.querySelector(s);
   const play=$('.play'), audio=$('.sound'), restart=$('.replay'), time=$('.time'), bar=$('.line div');
-  const question=$('.question'), answer=$('.answer'), punch=$('.punch'), copy=$('.copy');
   const buttons=[...document.querySelectorAll('button[data-locale]')];
   const target=(new URLSearchParams(location.search).get('lang')||film.dataset.lang||document.documentElement.lang||'ko').toLowerCase().replaceAll('_','-');
   function keyOf(k) {
@@ -17,8 +16,6 @@
   }
   let lang, text, live=true, wants=!calm.matches, pending=0, frame=0, nativeFrame=typeof v.requestVideoFrameCallback==='function';
   const clamp=x=>Math.max(0,Math.min(x,1));
-  const ease=x=>1-Math.pow(1-clamp(x),3);
-  const ramp=(t,a,b)=>clamp((t-a)/(b-a));
   const write=(sel,s)=>$(sel).textContent=s;
   const label=(el,s)=>{el.setAttribute('aria-label',s);el.title=s};
   function controls(){
@@ -30,32 +27,20 @@
   }
   function applyLang(key){
     lang=keyOf(key);text=words[lang];film.lang=text.lang;film.dataset.locale=lang;
-    const [serif,pen,bold]=text.fonts.map(f=>f.toLowerCase().replaceAll(' ',''));
-    film.style.setProperty('--serif','lip-'+serif+',serif');
-    film.style.setProperty('--pen','lip-'+pen+',cursive');
+    const bold=text.titleFont.toLowerCase().replaceAll(' ','');
     film.style.setProperty('--bold','lip-'+bold+',Blossom,sans-serif');
-    write('.question .l1',text.q[0]);write('.question .l2',text.q[1]);write('.answer span',text.a);
-    write('.punch .base',text.p);write('.punch .stamp',text.hit);
     $('.copy h1').replaceChildren(document.createTextNode(text.title),Object.assign(document.createElement('i'),{textContent:'.'}));
     if(typing)title.replaceChildren(...spans);
     $('.copy p').replaceChildren(text.desc[0],document.createElement('br'),text.desc[1]);
     const repeat=$('.repeat');
     (repeat||$('.copy a')).firstChild.nodeValue=(repeat?text.tools[4]:text.cta)+' ';
-    v.setAttribute('aria-label',[...text.q,text.a,text.p,text.hit,text.title].join(' '));
+    v.setAttribute('aria-label',text.title);
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(lang===b.dataset.locale)));
     controls();fit();draw(v.currentTime);
-    Promise.all([serif,pen,bold].map(f=>document.fonts.load('32px lip-'+f))).then(fit).catch(fit);
+    document.fonts.load('32px lip-'+bold).then(fit).catch(fit);
   }
   function fit(){
     const w=film.clientWidth, mobile=small.matches;
-    const fitRow=(box,em,cap)=>{
-      box.style.fontSize='60px';
-      const unit=box.scrollWidth/60;
-      if(unit)box.style.fontSize=Math.min(w*em,(w*cap)/unit)+'px';
-    };
-    fitRow(question,mobile ? .088 : .056,mobile ? .86 : .355);
-    fitRow(answer,mobile ? (lang==='ko' ? .15 : .111) : (lang==='ko' ? .092 : .078),mobile ? .865 : .354);
-    fitRow(punch,mobile ? .105 : .069,mobile ? .86 : .334);
     if(!mobile){
       const title=$('h1');
       title.style.fontSize='60px';title.style.width='max-content';
@@ -72,10 +57,10 @@
     return part;
   }):[];
 
-  let stage=-1,lastCount=-1;
+  let lastCount=-1;
   function updateLetters(s){
     if(!typing)return;
-    const n=small.matches||calm.matches?letters.length:Math.max(1,Math.min(letters.length,1+Math.floor((s-7.95)*2)));
+    const n=small.matches||calm.matches?letters.length:Math.max(1,Math.min(letters.length,1+Math.floor(s*2)));
     if(n===lastCount)return;
     lastCount=n;
     spans.forEach((span,i)=>{
@@ -84,37 +69,10 @@
     });
   }
   function draw(t){
-    const d=Number.isFinite(v.duration)?v.duration:655/24;
-    const still=v.paused&&t<.05;
-    const s=still?1.4:t;
-    updateLetters(s);
-    const phase=s<3?0:s<5?1:s<7.98?2:3;
-    if(phase!==stage){stage=phase;film.dataset.beat=String(phase)}
+    const duration=Number.isFinite(v.duration)&&v.duration>0?v.duration:20;
+    updateLetters(v.paused&&t<.05 ? 2 : t);
     time.textContent=String(Math.floor(t)).padStart(2,'0');
-    bar.style.transform='scaleX('+clamp(t/d)+')';
-    const fade=ramp(s,7.29,8);
-    const scene=ramp(s,2.83,3.05);
-    film.style.setProperty('--rose',String(scene*(1-ramp(s,4.92,5.05))));
-    film.style.setProperty('--reveal',String(fade));
-    film.style.setProperty('--fadein',String(ease(ramp(s,7.74,8.45))*(1-ramp(s,d-.45,d))));
-    const q=1-ramp(s,2.7,2.98);
-    question.style.opacity=q;
-    if(q>0)for(const [i,row] of [...question.children].entries()){
-      const k=ease((s-.025-i*.24)/.72);
-      row.style.opacity=k;row.style.transform='translateY('+((1-k)*.38)+'em)';
-    }
-    const a=ease((s-3)/.48);
-    answer.style.opacity=a*(1-ramp(s,4.86,5));
-    answer.style.transform='translateY(-50%) rotate(-6deg) scale('+(.88+.12*a+.055*ramp(s,3,5))+')';
-    answer.style.clipPath='inset(-50% '+(100*(1-ease((s-3)/.85)))+'% -50% -15%)';
-    punch.style.opacity=ease((s-5)/.14)*(1-ramp(s,7.27,7.7));
-    const u=s-5.82,k=ease(u/.14),bounce=u<0?0:Math.sin(u*24)*Math.exp(-u*7);
-    const stamp=punch.lastElementChild;
-    stamp.style.opacity=k;
-    stamp.style.transform='rotate('+(-3-8*(1-k))+'deg) scale('+(1+1.02*(1-k)+.21*bounce)+')';
-    const hit=u<0?0:Math.exp(-u*13)*Math.sin(u*87);
-    punch.style.transform='translateY(calc(-50% + '+(hit*9)+'px))';
-    if(!small.matches)copy.style.visibility=s<7.74?'hidden':'visible';else copy.style.removeProperty('visibility');
+    bar.style.transform='scaleX('+clamp(t/duration)+')';
   }
   function tick(_now,md){
     frame=0;draw(md?.mediaTime??v.currentTime);
@@ -132,7 +90,7 @@
   }
   function chooseSource(){
     const mode=small.matches?'mobile':'desktop';
-    v.poster='assets/cover-'+mode+'.webp';
+    v.poster='assets/cover-'+mode+'.webp?v=lip20a';
     if(v.dataset.mode&&v.dataset.mode!==mode){
       const t=v.currentTime,id=++pending;
       v.addEventListener('loadedmetadata',()=>{if(id===pending){v.currentTime=t;playback()}},{once:true});
