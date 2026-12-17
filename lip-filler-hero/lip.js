@@ -163,18 +163,57 @@
   }));
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{live=entry.isIntersecting;playback()}).observe(v);
   playback();
-  if(!document.getElementById('portrait'))return;
-  const portrait = document.getElementById('portrait');
-  const counter = document.querySelector('.count');
-  const steps = document.querySelectorAll('.steps details');
-  steps.forEach((step,i) => step.addEventListener('toggle',() => {
-    if (!step.open) return;
-    steps.forEach(s => { if (s !== step) s.open = false; });
-    portrait.src = 'assets/' + step.dataset.img + '.webp';
-    portrait.alt = step.dataset.caption;
-    portrait.dataset.frame = step.dataset.img;
-    counter.textContent = '0' + (i+1) + ' / 03';
-  }));
+  const gallery = document.querySelector('#consult .photo');
+  if (!gallery) return;
+  const photos = [...gallery.querySelectorAll('img')];
+  const steps = [...document.querySelectorAll('#consult .steps details')];
+  let current = 0, visible = false, manual = false, timer, request = 0;
+
+  // Keep the outgoing photo opaque until the new one covers it.
+  async function showPhoto(index) {
+    const id = ++request;
+    if (index === current) return;
+    const next = photos[index];
+    if (next.decode) {
+      try { await next.decode(); } catch { return; }
+    }
+    if (id !== request || !next.naturalWidth) return;
+    for (const photo of photos) {
+      photo.classList.toggle('previous', photo === photos[current]);
+      photo.classList.toggle('current', photo === next);
+      photo.setAttribute('aria-hidden', String(photo !== next));
+    }
+    current = index;
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!visible || manual || document.hidden || calm.matches || navigator.connection?.saveData) return;
+    timer = setTimeout(() => {
+      const next = photos.map((_,k) => (current+k+1)%photos.length)
+        .find(i => photos[i].complete && photos[i].naturalWidth);
+      if (next !== undefined) showPhoto(next);
+      schedule();
+    }, 5000);
+  }
+  steps.forEach((step, index) => {
+    step.querySelector('summary').addEventListener('click', () => {
+      manual = !step.open;
+      showPhoto(index);
+      schedule();
+    });
+    step.addEventListener('toggle', () => {
+      if (step.open) steps.forEach(other => { if (other !== step) other.open = false; });
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .15;
+      if (!visible && !manual) ++request;
+      schedule();
+    }, {threshold:[0,.15]}).observe(gallery);
+  }
+  document.addEventListener('visibilitychange',schedule);
+  calm.addEventListener('change',schedule);
   const host=document.querySelector('bb-brand-footer');
   if(host&&!host.shadowRoot&&host.querySelector('template')) {
     host.attachShadow({mode:'open'}).append(host.querySelector('template').content);

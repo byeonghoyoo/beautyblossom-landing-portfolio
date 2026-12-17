@@ -1,4 +1,4 @@
-@font-face{font-family:Blossom;src:url(assets/ko.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Blossom;src:url(assets/ko.woff2?v=1217d) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Mont;src:url(assets/mont.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#272223;--gray:#61585a;--pink:#cc566b;--light:#fbf6f3;--line:#e3dad7;--width:min(86%,1240px);--space:clamp(78px,9vw,150px);--edge:max(7vw,(100% - 1320px)/2)}
 *{box-sizing:border-box}
@@ -11,7 +11,7 @@ h1,h2{line-height:1.18;letter-spacing:-.063em;font-weight:640;text-wrap:balance}
 h1{font-size:clamp(64px,7.5vw,144px);margin:3vw 0 1.5vw}
 h2{font-size:clamp(36px,3.6vw,56px);margin:22px 0 0}
 i{color:var(--pink);font-style:normal}
-.label, .count,.transport,figcaption span{font:600 12px/1.35 Mont,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.label,.transport,figcaption span{font:600 12px/1.35 Mont,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .rose{color:#a24659}
 .label span{width:30px;height:1px;display:inline-block;vertical-align:middle;background:currentColor;margin:0 10px}
 .film{position:relative;isolation:isolate;background:var(--light)}
@@ -36,10 +36,12 @@ nav a.active:after{position:absolute;content:"";background:currentColor;height:2
 section{padding-block:var(--space)}
 .pair,.columns,.duo{display:grid;grid-template-columns:1fr 1fr;gap:6.8%}
 .pair{align-items:center;grid-template-columns:1.17fr 1fr}
-.photo{position:relative;overflow:hidden;background:var(--light)}
+.photo{position:relative;display:grid;overflow:hidden;isolation:isolate;background:var(--light)}
+.photo img{grid-area:1/1;min-width:0;opacity:0}
+.photo .previous{opacity:1}
+.photo .current{opacity:1;z-index:1;transition:opacity 1.2s ease-in-out}
 .photo img{aspect-ratio:1/1.045;object-fit:cover;object-position:71% center}
 .photo img[src$="turn.webp"]{object-position:77% center}
-.count{position:absolute;bottom:22px;left:22px;color:white;font-size:11px;padding:8px 12px;background:#24131382;border-radius:2px}
 .steps{margin-top:clamp(30px,3.5vw,56px)}
 details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid #514545}
@@ -127,7 +129,6 @@ footer p{font-size:14px;margin-top:25px}
  .pair h2{grid-row:2;margin-top:-16px}
  .photo{grid-row:3}
  .photo img{aspect-ratio:1.29}
- .count{bottom:12px;left:12px}
  .steps{margin-top:0}
  .split{gap:15px}
  .duo{margin:26px 0 23px;gap:30px}
