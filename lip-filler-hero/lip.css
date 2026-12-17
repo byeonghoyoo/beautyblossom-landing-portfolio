@@ -1,4 +1,4 @@
-@font-face{font-family:Blossom;src:url(assets/ko.woff2?v=sheet17a) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Blossom;src:url(assets/ko.woff2?v=title17b) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Mont;src:url(assets/mont.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#272223;--gray:#61585a;--pink:#cc566b;--light:#fbf6f3;--line:#e3dad7;--width:min(86%,1240px);--space:clamp(78px,9vw,150px);--edge:max(7vw,(100% - 1320px)/2)}
 *{box-sizing:border-box}
