@@ -16,7 +16,7 @@
 #consult,.related{background:#fff9fb}
 .photo img{object-position:80% 50%}
 .photo img[src$="examine.webp"]{object-position:85% 50%}
-#consult h2{font-size:clamp(25px,2.4vw,36px)}
+#consult h2{margin:0}
 #consult .display{font-size:clamp(45px,5.4vw,83px)}
 #products{background:#fff}
 #products .display,.columns .display,.opening .display{line-height:1.06}
@@ -35,7 +35,7 @@
 .points li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:30px;font:600 17px/1.2 Mont,sans-serif;letter-spacing:-.03em;color:#9a3f4c}
 .points b,.advice h3,.more a{font-size:clamp(20px,1.72vw,26px);letter-spacing:-.045em;line-height:1.42;margin:0 0 8px;font-weight:680}
 .points p{margin-top:6px}
-.advice p+h3{margin-top:32px;padding-top:32px;border-top:1px solid #38222650}
+.advice p+p{margin-top:32px;padding-top:32px;border-top:1px solid #38222650}
 .treatment .columns{grid-template-columns:1fr 1.39fr;gap:6%}
 .treatment .columns .display{font-size:clamp(51px,5.3vw,80px)}
 #questions{border:0;padding-bottom:var(--space)}
@@ -67,14 +67,15 @@ bb-brand-footer{display:block}
  .treatment .opening .display{font-size:clamp(60px,16vw,85px)}
  .treatment h2,#consult h2{font-size:clamp(26px,7.1vw,35px);margin-top:12px}
  #consult .pair{gap:0}
- #consult h2{margin:14px 0 28px}
+ #consult h2{margin:0 0 28px}
+ .steps button{font-size:clamp(17px,4.8vw,20px);gap:.85em;padding:1.08em 0}
  .pair .photo{margin-bottom:15px}
  .feature img{aspect-ratio:1.06;object-position:80% 50%}
  .treatment .columns{gap:32px}
  #prices .under{margin-top:14px}
  .points li{padding:19px 0 19px 40px}
  .points li:before{font-size:15px;top:24px}
- .advice p+h3{margin-top:25px;padding-top:24px}
+ .advice p+p{margin-top:25px;padding-top:24px}
  .advice h3{font-size:21px}
  .more a{padding:21px 0}
  .more a:after{font-size:20px}
@@ -91,4 +92,18 @@ bb-brand-footer{display:block}
  .film .copy h1 span{display:inline-block;white-space:nowrap}
  .film .copy h1 .caret:after{content:'';position:absolute;width:.028em;background:currentColor;height:.86em;margin-left:.055em;top:15%;animation:blink-caret 1s steps(1) infinite}
  @keyframes blink-caret{50%{opacity:0}}
+}
+
+.duo .pack{aspect-ratio:1200/896}
+.duo .import .pack{background:#f9e4e0 url(assets/blush-stage.webp) center/cover no-repeat}
+.duo .import img{position:absolute;background:transparent;aspect-ratio:auto;height:auto;filter:drop-shadow(.25rem .38rem .43rem #753f451e)}
+.juvederm .pack img{width:74%;left:13%;top:28.5%;mask-image:linear-gradient(#000 0 66%,transparent 78%)}
+.restylane .pack img{width:70%;left:15%;top:13%;transform:rotate(-7deg);transform-origin:center}
+.points b[lang="en"]{font:650 clamp(18px,1.63vw,24px)/1.4 Mont,sans-serif;letter-spacing:-.045em}
+.advice p+p{border-color:#40192250}
+.faq details p+p{margin-top:-14px}
+@media(max-width:720px){
+ .points b[lang="en"]{font-size:clamp(16px,4.6vw,20px)}
+ .duo figcaption{gap:8px}
+ .duo figcaption>div{display:flex;align-items:baseline;flex-wrap:wrap}
 }

@@ -6,9 +6,7 @@
   const footer=document.querySelector('bb-brand-footer')?.shadowRoot;
   const cards=[];
   for (const figure of document.querySelectorAll('.duo figure')) {
-    const img=figure.querySelector('img'), box=document.createElement('div');
-    box.className='pack';
-    img.replaceWith(box);box.append(img);
+    const box=figure.querySelector('.pack');
     let raf=0;
     const reset=()=>{
       cancelAnimationFrame(raf);

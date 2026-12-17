@@ -124,8 +124,8 @@
   const gallery = document.querySelector('#consult .photo');
   if (!gallery) return;
   const photos = [...gallery.querySelectorAll('img')];
-  const steps = [...document.querySelectorAll('#consult .steps details')];
-  let current = 0, visible = false, manual = false, timer, request = 0;
+  const steps = [...document.querySelectorAll('#consult .steps button')];
+  let current = 0, visible = false, timer, request = 0;
 
   // Keep the outgoing photo opaque until the new one covers it.
   async function showPhoto(index) {
@@ -141,37 +141,32 @@
       photo.classList.toggle('current', photo === next);
       photo.setAttribute('aria-hidden', String(photo !== next));
     }
+    steps.forEach((step,i) => step.setAttribute('aria-pressed', String(i === index)));
     current = index;
   }
-  function schedule() {
+  function schedule(delay = 5000) {
     clearTimeout(timer);
-    if (!visible || manual || document.hidden || calm.matches || navigator.connection?.saveData) return;
+    if (!visible || document.hidden || calm.matches || navigator.connection?.saveData) return;
     timer = setTimeout(() => {
       const next = photos.map((_,k) => (current+k+1)%photos.length)
         .find(i => photos[i].complete && photos[i].naturalWidth);
       if (next !== undefined) showPhoto(next);
       schedule();
-    }, 5000);
+    }, delay);
   }
-  steps.forEach((step, index) => {
-    step.querySelector('summary').addEventListener('click', () => {
-      manual = !step.open;
-      showPhoto(index);
-      schedule();
-    });
-    step.addEventListener('toggle', () => {
-      if (step.open) steps.forEach(other => { if (other !== step) other.open = false; });
-    });
-  });
+  steps.forEach((step,index) => step.addEventListener('click', () => {
+    showPhoto(index);
+    schedule(8000);
+  }));
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && entry.intersectionRatio >= .15;
-      if (!visible && !manual) ++request;
+      if (!visible) ++request;
       schedule();
     }, {threshold:[0,.15]}).observe(gallery);
   }
-  document.addEventListener('visibilitychange',schedule);
-  calm.addEventListener('change',schedule);
+  document.addEventListener('visibilitychange',()=>schedule());
+  calm.addEventListener('change',()=>schedule());
   const host=document.querySelector('bb-brand-footer');
   if(host&&!host.shadowRoot&&host.querySelector('template')) {
     host.attachShadow({mode:'open'}).append(host.querySelector('template').content);
