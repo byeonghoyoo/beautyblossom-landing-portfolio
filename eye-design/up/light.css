@@ -21,7 +21,7 @@
   .macro>div{height:calc(100% - 72px);mask-image:linear-gradient(transparent,#000 20%)}
 }
 .macro .bloom{stroke-width:5.5}
-.sketch .stylus image{filter:drop-shadow(0 1.7px 1.8px #57241d42)}
+.sketch .stylus .pencil{filter:drop-shadow(0 1.3px 1.4px #57241d42)}
 .area[data-active="1"] .sketch[data-lid="0"],
 .area:not([data-active="1"]) .sketch[data-lid="1"]{visibility:hidden}
 .sketch .stroke{stroke-dasharray:100 102}
@@ -51,7 +51,7 @@
 @media(max-width:760px){
   .eye .silk{stroke-width:1.85}
   .eye .bloom{stroke-width:8}
-  .eye .stylus image{transform:scale(1,1.2)}
+  .eye .stylus .pencil{transform:scale(1,1.2)}
 }
 @media(prefers-reduced-motion:reduce){
   .sketch .stylus,.sketch .spark,.orbit .flare{display:none}
