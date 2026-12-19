@@ -1,0 +1,61 @@
+@font-face{font-family:BBLatin;font-weight:100 900;font-display:swap;src:url(assets/bb-latin.woff2)}
+@font-face{font-family:BBcn;font-weight:100 900;font-display:swap;src:url(assets/bb-cn.woff2)}body[data-region=cn]{--local:BBcn}
+@font-face{font-family:BBtw;font-weight:100 900;font-display:swap;src:url(assets/bb-tw.woff2)}body[data-region=tw]{--local:BBtw}
+@font-face{font-family:BBjp;font-weight:100 900;font-display:swap;src:url(assets/bb-jp.woff2)}body[data-region=jp]{--local:BBjp}
+@font-face{font-family:BBhk;font-weight:100 900;font-display:swap;src:url(assets/bb-hk.woff2)}body[data-region=hk]{--local:BBhk}
+@font-face{font-family:BBth;font-weight:100 900;font-display:swap;src:url(assets/bb-th.woff2)}body[data-region=th]{--local:BBth}
+body.treatment{font-family:var(--local,BBLatin),BBLatin,system-ui,sans-serif;letter-spacing:-.01em;word-break:normal;overflow-wrap:break-word}
+.treatment .display:lang(en){font-family:Mont,BBLatin,sans-serif}
+.film .copy h1,.treatment .steps button,.treatment .points b[lang]{font-family:var(--local,BBLatin),BBLatin,sans-serif}
+.film .copy h1{font-weight:730;letter-spacing:-.048em}
+.film .copy h1 i{font:inherit}
+.treatment h2,.treatment .points b,.treatment .more a,.treatment summary{letter-spacing:-.025em}
+.treatment :is(.opening,.columns,.split,.pair,.more,.points,.info,figure)>*{min-width:0}
+.treatment .steps button{letter-spacing:-.02em}
+.treatment .steps button span{flex-shrink:0}
+.treatment #consult .display,.treatment .display{letter-spacing:-.06em}
+.treatment nav div{max-width:1120px;width:94%;justify-content:space-between;gap:8px}
+.treatment nav>div a:nth-child(n){display:flex;align-items:center;justify-content:center;flex:1 1 auto;line-height:1.28;min-height:62px;font-size:clamp(14px,1.32vw,17px);white-space:normal;letter-spacing:-.01em;padding:5px 1px}
+.treatment nav>div a.active:after{inset-inline:10%}
+.treatment .columns p:not(.display),.treatment .split p:not(.display),.treatment .points p,.treatment .opening p:not(.display),.treatment .copy p{letter-spacing:-.008em}
+.treatment .columns p:not(.display),.treatment .steps button,summary,.opening .lead,.treatment .points p{text-wrap:pretty}
+.treatment .more a{align-items:center;gap:1em}
+.treatment .more span{max-width:48%;letter-spacing:-.012em;line-height:1.52}
+.treatment figcaption{font-family:BBLatin,sans-serif;letter-spacing:-.015em;flex-wrap:wrap}
+.treatment td:last-child{white-space:nowrap}
+.treatment .duo figcaption strong{font-family:BBLatin,sans-serif}
+body:lang(th) :is(p:not(.display),a,button,.points b,h2:not(.display),summary,.more span,h1,th,td){letter-spacing:0;line-height:1.6}
+body:lang(th) .film .copy h1{line-height:1.4}
+.treatment:lang(vi) :is(h2:not(.display),.copy h1){line-height:1.36}
+.treatment :is(.opening,.split,.columns) h2:not(.display){text-wrap:balance}
+@media(min-width:721px){
+ .treatment .copy p{font-size:clamp(14px,1.2vw,21px);max-width:37vw}
+ .treatment .opening .display{font-size:clamp(48px,7vw,120px)}
+ .treatment .columns .display{font-size:clamp(36px,4.8vw,78px)}
+ .treatment .copy .under{font-size:clamp(13px,1.1vw,17px)}
+ .treatment:lang(vi) .opening h2,.treatment:lang(th) .opening h2{font-size:clamp(27px,2.75vw,42px)}
+}
+@media(max-width:1000px){
+ .treatment th,.treatment td{padding:14px 6px;font-size:15px}
+ .treatment figcaption{gap:6px}
+ .treatment .more a{font-size:18px;gap:8px}
+}
+@media(max-width:720px){
+ .treatment nav div{gap:4px;width:96%}
+ .treatment nav>div a:nth-child(n){font-size:clamp(12px,3.22vw,15px);min-height:52px}
+ .treatment:lang(vi) nav>div a:nth-child(n),.treatment:lang(en) nav>div a:nth-child(n),.treatment:lang(th) nav>div a:nth-child(n){font-size:clamp(11px,3vw,14px)}
+ .treatment .film .copy h1{font-size:clamp(35px,9.6vw,60px)}
+ .treatment:lang(ja) .film .copy h1{font-size:8.45vw}
+ .treatment .copy p{max-width:none}
+ .treatment .more a{font-size:17px;letter-spacing:-.02em}
+ .treatment .duo figcaption{font-size:13px}
+ .treatment .duo figcaption strong{font-size:21px}
+ .treatment .columns .display{font-size:clamp(38px,11vw,54px)}
+ .treatment nav div a:nth-child(5){max-width:24%}
+}
+@media(max-width:369px){
+ .treatment td,.treatment th{font-size:14px;padding:13px 3px}
+ .treatment .film .copy p{font-size:14px}
+ .treatment nav div{width:98%;gap:3px}
+ .treatment nav>div a:nth-child(n){padding-inline:0}
+}
