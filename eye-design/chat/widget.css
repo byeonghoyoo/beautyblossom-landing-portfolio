@@ -40,8 +40,7 @@
 }
 
 * { box-sizing: border-box; }
-:host([hidden]){display:none}
-:host{all:initial;display:block;position:relative;z-index:36;font:500 16px/normal var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+:host{all:initial;display:inline-flex;align-items:center;justify-content:center;font:500 16px/normal var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
 a,button,select{touch-action:manipulation}
@@ -121,26 +120,21 @@ b, strong { font-weight: 700; }
 .clay-round--sm { width: 38px; height: 38px; --depth: 3px; }
 .clay-round--sm svg { width: 14px; height: 14px; }
 
-/* 실시간 상담
-*/
+/* Hero action next to the treatment link */
 .bbw-launcher {
-  --depth: 6px;
-  position: fixed; left: 0; right: 0; bottom: calc(28px + env(safe-area-inset-bottom,0px)); z-index: 40;
-  translate: 0 calc(var(--lag, 0px) - var(--lift, 0px));
-  display: flex; align-items: center; gap: 10px;
-  width: max-content; min-height: 60px; margin: 0 auto; padding: 0 26px 0 22px; border-radius: 999px;
+  --depth: 4px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; min-height: 50px; padding: 0 14px; margin-bottom: var(--depth); border-radius: 999px;
   background: linear-gradient(165deg, #d94378, #c2255c);
   box-shadow:
     0 var(--depth) 0 var(--rose-side),
-    0 calc(var(--depth) + 14px) 22px -8px rgba(var(--shade), .6),
+    0 11px 18px -7px rgba(var(--shade), .45),
     inset 0 2px 0 rgba(255, 255, 255, .55),
     inset 0 -5px 9px rgba(var(--shade), .25);
 }
 .bbw-launcher.is-down { box-shadow: 0 1px 0 var(--rose-side), 0 5px 9px -5px rgba(var(--shade), .55), inset 0 3px 7px rgba(var(--shade), .35); }
-/* 나오기 전과 창이 열려 있는 동안은 보이지 않고 눌리지도 않는다 */
-.bbw-launcher:not(.is-in),.bbw-launcher.is-inline { opacity: 0; visibility: hidden; transform: translateY(26px) scale(.7); transition: transform .2s ease-in, opacity .2s ease-in, visibility 0s .2s; }
-.bbw-launcher svg { width: 27px; height: 27px; flex: none; filter: drop-shadow(0 1px 0 rgba(var(--shade), .45)); }
-.bbw-launcher b { display: block; padding-top: 2px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 0 rgba(var(--shade), .45); white-space: nowrap; }
+.bbw-launcher svg { width: 23px; height: 23px; flex: none; filter: drop-shadow(0 1px 0 rgba(var(--shade), .45)); }
+.bbw-launcher b { display: block; padding-top: 2px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 0 rgba(var(--shade), .45); white-space: nowrap; }
 
 /* ══════════ 채팅창 ══════════ */
 .bbw-panel {
@@ -190,14 +184,19 @@ b, strong { font-weight: 700; }
 }
 /* ══════════ 휴대폰 폭 ══════════ */
 @media (max-width: 600px) {
-  .bbw-launcher { bottom: calc(20px + env(safe-area-inset-bottom,0px)); min-height: 54px; padding: 0 22px 0 18px; gap: 9px; }
-  .bbw-launcher svg { width: 25px; height: 25px; }
-  .bbw-launcher b { font-size: 16px; }
   .bbw-panel { left: 8px; right: 8px; bottom: 8px; width: auto; height: min(680px, calc(100dvh - 20px)); border-radius: 34px; }
 
 }
 
-.bbw-launcher{white-space:nowrap;max-width:calc(100vw - 24px)}
+@media(max-width:960px){
+  .bbw-launcher{padding:0 8px;gap:7px}
+  .bbw-launcher svg{width:20px;height:20px}
+  .bbw-launcher b{font-size:14px}
+}
+@media(max-width:374px){
+  .bbw-launcher{padding:0 6px;gap:5px}
+  .bbw-launcher b{font-size:13px}
+}
 :host(:not([lang=ko])) .bbw-head h2{overflow-wrap:anywhere}
 .bbw-lang{position:absolute;left:14px;top:14px;z-index:3}
 .bbw-lang svg{width:19px;height:19px;pointer-events:none}
@@ -242,8 +241,8 @@ b, strong { font-weight: 700; }
 .bbw-row{flex-shrink:0}
 .bbw-row:first-child .bbw-bubble{text-wrap:balance}
 .bbw-bubble{min-width:0}
-.bbw-bubble a,.bbw-privacy a,.bbw-feedback a{text-decoration:underline;text-underline-offset:2px}
-.bbw-privacy a,.bbw-feedback a{color:var(--teal-800)}
+.bbw-bubble a,.bbw-privacy a{text-decoration:underline;text-underline-offset:2px}
+.bbw-privacy a{color:var(--teal-800)}
 .bbw-privacy{line-height:1.5}
 .bbw-feedback{font-size:12px;line-height:1.45;color:var(--rose-800);padding:4px 8px;overflow-wrap:anywhere}
 .bbw-compose{border-radius:32px}
@@ -268,7 +267,6 @@ b, strong { font-weight: 700; }
 }
 @media(max-height:490px){
   .bbw-panel{--edge:6px}
-  .bbw-launcher{min-height:44px;bottom:15px}
   .bbw-card{padding:7px 10px}
   .bbw-head{min-height:60px;padding-block:10px}
 }

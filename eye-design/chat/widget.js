@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  if(document.querySelector('bb-consultation') || !window.HTMLDialogElement?.prototype.showModal)return;
+  const host=document.querySelector('.hero .actions bb-consultation');
+  if(!host||host.shadowRoot||!window.HTMLDialogElement?.prototype.showModal)return;
   const assets=new URL('.',document.currentScript.src);
   // Public website channel identifiers, verified against chat.beautyblossom.kr.
   const labels={
@@ -16,6 +17,7 @@
       "language": "상담 언어",
       "placeholder": "메시지를 입력해 주세요",
       "send": "보내기",
+      "loadError": "답장을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.",
       "error": "메시지를 보내지 못했습니다. 다시 시도해 주세요.",
       "privacy": "보내 주신 내용은 상담 답변을 위해 저장됩니다.",
       "privacyLink": "개인정보처리방침",
@@ -34,6 +36,7 @@
       "language": "Chat language",
       "placeholder": "Type your message",
       "send": "Send",
+      "loadError": "Unable to load replies. Please check again shortly.",
       "error": "Your message could not be sent. Please try again.",
       "privacy": "Messages you send are stored to answer your inquiry.",
       "privacyLink": "Privacy policy",
@@ -52,6 +55,7 @@
       "language": "相談言語",
       "placeholder": "メッセージを入力してください",
       "send": "送信",
+      "loadError": "返信を読み込めませんでした。しばらくしてからご確認ください。",
       "error": "送信できませんでした。もう一度お試しください。",
       "privacy": "送信いただいた内容はご相談のために保存されます。",
       "privacyLink": "プライバシーポリシー",
@@ -70,6 +74,7 @@
       "language": "咨询语言",
       "placeholder": "请输入消息",
       "send": "发送",
+      "loadError": "暂时无法加载回复，请稍后查看。",
       "error": "消息发送失败，请重试。",
       "privacy": "您发送的内容将被保存，用于回复您的咨询。",
       "privacyLink": "隐私政策",
@@ -88,6 +93,7 @@
       "language": "諮詢語言",
       "placeholder": "請輸入訊息",
       "send": "傳送",
+      "loadError": "暫時無法載入回覆，請稍後再查看。",
       "error": "訊息傳送失敗，請再試一次。",
       "privacy": "您傳送的內容會被保存，用於回覆您的諮詢。",
       "privacyLink": "隱私權政策",
@@ -106,6 +112,7 @@
       "language": "ภาษาที่ใช้ปรึกษา",
       "placeholder": "พิมพ์ข้อความ",
       "send": "ส่ง",
+      "loadError": "ไม่สามารถโหลดข้อความตอบกลับได้ กรุณาตรวจสอบอีกครั้งในภายหลัง",
       "error": "ส่งข้อความไม่สำเร็จ กรุณาลองอีกครั้ง",
       "privacy": "ข้อความที่คุณส่งจะถูกเก็บไว้เพื่อใช้ตอบคำถามของคุณ",
       "privacyLink": "นโยบายความเป็นส่วนตัว",
@@ -124,6 +131,7 @@
       "language": "對話語言",
       "placeholder": "請輸入訊息",
       "send": "傳送",
+      "loadError": "暫時無法載入回覆，請稍後再查看。",
       "error": "訊息傳送失敗，請再試一次。",
       "privacy": "你傳送的內容會被保存，用於回覆你的查詢。",
       "privacyLink": "私隱政策",
@@ -142,6 +150,7 @@
       "language": "Ngôn ngữ tư vấn",
       "placeholder": "Nhập tin nhắn",
       "send": "Gửi",
+      "loadError": "Chưa tải được phản hồi. Vui lòng kiểm tra lại sau.",
       "error": "Không gửi được tin nhắn. Vui lòng thử lại.",
       "privacy": "Nội dung bạn gửi sẽ được lưu lại để trả lời yêu cầu tư vấn.",
       "privacyLink": "Chính sách bảo mật",
@@ -155,11 +164,6 @@
     || (codes.includes(siteLanguage)?siteLanguage:undefined)
     || (/^zh-.*\bhk$/.test(siteLanguage)?'hk':/^zh-(?:hant|tw)\b/.test(siteLanguage)?'tw':undefined)
     || ({ko:'ko',ja:'jp',zh:'cn',vi:'vn',en:'en',th:'th'})[siteLanguage.split('-')[0]] || 'ko';
-  const linkFor=key=>'https://chat.beautyblossom.kr/'+key+'/';
-  const heroLinks=Array.from(document.querySelectorAll('a[data-bb-chat]'));
-  for(const a of heroLinks)a.href=linkFor(locale);
-  const host=document.createElement('bb-consultation');
-  host.hidden=true;
   const root=host.attachShadow({mode:'open'});
   const q=selector=>root.querySelector(selector);
   const a11y='target="_blank" rel="noopener noreferrer"';
@@ -184,7 +188,7 @@
 
         <div class="bbw-card">
           <div class="bbw-msgs" role="log" aria-live="polite" tabindex="0"></div>
-          <div class="bbw-feedback" role="status" hidden><span></span> <a target="_blank" rel="noopener noreferrer"></a></div>
+          <div class="bbw-feedback" role="status" hidden></div>
           <form class="bbw-compose" autocomplete="off">
             <textarea rows="1" maxlength="2000" required></textarea>
             <button class="clay-btn bbw-send" data-press type="submit" disabled>
@@ -199,7 +203,6 @@
   const dialog=q('dialog'), panel=q('.bbw-panel'), launcher=q('.bbw-launcher');
   const select=q('select'), form=q('form'), input=q('textarea'), send=q('.bbw-send');
   const log=q('.bbw-msgs'), feedback=q('.bbw-feedback');
-  const calm=matchMedia('(prefers-reduced-motion: reduce)');
   const touch=matchMedia('(pointer: coarse)');
   // Keep visitor IDs and conversation history off shared-origin persistent storage.
   const sessions=new Map();
@@ -217,15 +220,12 @@
     }
     active=sessions.get(key);
     host.lang=l.lang;
-    text('.bbw-launcher b',l.title);
+    text('.bbw-launcher b',labels[locale].title);
     text('#bbw-title span',l.brand);
     text('#bbw-title b',l.title);
     text('.bbw-status span',l.status);
     text('.bbw-privacy span',l.privacy);
     text('.bbw-privacy a',l.privacyLink);
-    text('.bbw-feedback a',l.title+' ↗');
-    q('.bbw-feedback a').href=linkFor(key);
-    for(const a of heroLinks)a.href=linkFor(key);
     q('.bbw-x').setAttribute('aria-label',l.close);
     select.setAttribute('aria-label',l.language);
     send.setAttribute('aria-label',l.send);
@@ -282,14 +282,18 @@
     }
     if(active===s&&stick)log.scrollTop=log.scrollHeight;
   }
+  function updateStatus(){
+    const warning=active.error||(active.loadFailed?active.l.loadError:'');
+    feedback.hidden=!warning;
+    feedback.textContent=warning;
+    q('.bbw-status i').classList.toggle('offline',!!active.loadFailed);
+  }
   function updateForm(){
     send.disabled=active.sending||!input.value.trim();
     input.readOnly=active.sending;
     send.setAttribute('aria-busy',String(active.sending));
     send.classList.toggle('is-fly',active.sending);
-    feedback.hidden=!active.error&&!active.loadFailed;
-    q('.bbw-status i').classList.toggle('offline',!!active.loadFailed);
-    text('.bbw-feedback span',active.error||'');
+    updateStatus();
     input.style.height='auto';
     input.style.height=Math.min(input.scrollHeight,100)+'px';
   }
@@ -330,10 +334,7 @@
       }
     }finally{
       s.reading=false;
-      if(s===active){
-        q('.bbw-status i').classList.toggle('offline',!!s.loadFailed);
-        if(!s.error)feedback.hidden=!s.loadFailed;
-      }
+      if(s===active)updateStatus();
       schedule(s);
     }
   }
@@ -433,7 +434,6 @@
     panel.style.transformOrigin=`${pos.left+pos.width/2-panel.offsetLeft}px ${pos.top+pos.height/2-panel.offsetTop}px`;
     void panel.offsetWidth;
     panel.classList.add('is-open');
-    launcher.classList.remove('is-in');
     updateForm();
     log.scrollTop=log.scrollHeight;
     if(!touch.matches)input.focus({preventScroll:true});
@@ -443,7 +443,6 @@
     if(!dialog.open)return;
     clearTimeout(pollTimer);
     panel.classList.remove('is-open');
-    launcher.classList.add('is-in');
     host.removeAttribute('data-open');
     dialog.close();
     launcher.focus({preventScroll:true});
@@ -452,60 +451,10 @@
   dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
   dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
 
-  // Scroll displacement is expressed in CSS pixels and decays with elapsed time.
-  let lastY=scrollY, lag=0, frame=0, lastTick=0;
-  // Keep the floating control clear of the treatment index and hero actions.
-  const keepClear=Array.from(document.querySelectorAll('.subnav,.hero .actions'));
-  function dock(){
-    const inline=innerWidth<=760 && heroLinks.some(a=>{
-      const b=a.getBoundingClientRect();
-      return b.bottom>8 && b.top<innerHeight-16;
-    });
-    launcher.classList.toggle('is-inline',inline);
-    if(inline)return;
-    const y=launcher.offsetTop, h=launcher.offsetHeight;
-    let lift=0;
-    for(const el of keepClear){
-      const b=el.getBoundingClientRect();
-      if(b.bottom+10>y-lift && b.top<y+h+18-lift)lift=y+h+18-b.top;
-    }
-    launcher.style.setProperty('--lift',Math.round(lift)+'px');
-  }
-  function glide(now){
-    lag*=Math.exp(-Math.max(0,Math.min(now-lastTick,50))/130);
-    lastTick=now;
-    if(Math.abs(lag)<.3)lag=0;
-    launcher.style.setProperty('--lag',lag.toFixed(1)+'px');
-    frame=lag?requestAnimationFrame(glide):0;
-  }
-  addEventListener('scroll',()=>{
-    const dy=scrollY-lastY;
-    lastY=scrollY;
-    dock();
-    if(calm.matches||innerWidth<=600||dialog.open)return;
-    lag=Math.max(-46,Math.min(5,lag-dy*.35));
-    if(!frame){lastTick=performance.now();frame=requestAnimationFrame(glide)}
-  },{passive:true});
   const sheet=document.createElement('link');
   sheet.rel='stylesheet';
-  sheet.href=new URL('widget.css?v=2',assets);
-  sheet.onload=()=>{
-    host.hidden=false;
-    for(const a of heroLinks){
-      const icon=q('.bbw-launcher svg').cloneNode(true);
-      icon.setAttribute('width','20');
-      icon.setAttribute('height','20');
-      a.prepend(icon);
-    }
-    dock();
-    addEventListener('resize',dock);
-    if(window.ResizeObserver){
-      const observer=new ResizeObserver(dock);
-      for(const el of [launcher,...keepClear])observer.observe(el);
-    }
-    setTimeout(()=>{if(!dialog.open)launcher.classList.add('is-in')},calm.matches?0:550);
-  };
+  sheet.href=new URL('widget.css?v=3',assets);
+  sheet.onload=()=>host.setAttribute('data-ready','');
   sheet.onerror=()=>host.remove();
   root.prepend(sheet);
-  document.body.append(host);
 })();
