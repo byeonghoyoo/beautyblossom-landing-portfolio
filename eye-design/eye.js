@@ -24,10 +24,6 @@ for(const section of all('[data-switch]')){
       pane.hidden=pane.dataset.item!==key;
       pane.classList.toggle('show',animate&&!pane.hidden);
     }
-    const path=one('.path'+key,section);
-    if(path&&canMove()&&animate){
-      for(const line of all('path',path))line.animate([{strokeDashoffset:100},{strokeDashoffset:0}],{duration:860,easing:'ease-out'});
-    }
   }
   show('0',false);
   for(const button of controls)button.addEventListener('click',()=>show(button.dataset.pick,true));
@@ -76,10 +72,6 @@ function startFilm(){
   track('.macro',[[0,0],[.255,0],[.343,1],[.54,1],[.635,0],[1,0]]);
   track('.macro>div',[[0,1,'translateX(-50%) scale(1.04)'],[.255,1,lift?'translate(-50%,3%) scale(1.09)':'translate(-48%,0) scale(1.07)'],[.64,1,lift?'translate(-50%,-1.4%) scale(1.04)':'translate(-51%,0) scale(1.035)'],[1,1,'translateX(-50%) scale(1.04)']]);
   track('.ray',[[0,0],[.22,0,lift?'translateY(57%)':'translateX(-70%)'],[.302,.88],[.38,0,lift?'translateY(-64%)':'translateX(76%)'],[.5,0,lift?'translateY(65%)':'translateX(-67%)'],[.581,.78],[.671,0,lift?'translateY(-65%)':'translateX(72%)'],[1,0]]);
-  all('.draw path',hero).forEach((path,i)=>{
-    const anim=path.animate([{offset:0,strokeDashoffset:'100',opacity:0},{offset:.34+i*.018,strokeDashoffset:'100',opacity:0},{offset:.427+i*.022,strokeDashoffset:'0',opacity:1},{offset:.515,strokeDashoffset:'0',opacity:.94},{offset:.56,strokeDashoffset:'0',opacity:0},{offset:1,strokeDashoffset:'0',opacity:0}],{duration,iterations:Infinity});
-    anim.pause();anim.currentTime=0;sequence.push(anim);
-  });
   for(const [idx,word] of all('.lettering>*',hero).entries()){
     const shift=idx*.014;
     const start=lift?'translateY(78%)':'translateX(-.45em)';
@@ -151,3 +143,116 @@ for(const el of all('.pack')){
   for(const ev of ['pointerleave','pointercancel','blur'])el.parentElement.addEventListener(ev,reset);
   calm.addEventListener('change',reset);
 }
+
+// Both eye details use the film's clock in the hero and a fresh sweep on tab selection.
+(() => {
+  const macro = one('.macro',hero), area = one('#focus');
+  const eye = one('.eye',area);
+  const clip = n => Math.max(0, Math.min(1, n));
+  const smooth = n => (n = clip(n), n*n*(3-2*n));
+  let kinetic = false;
+
+  function makeSketch(svg){
+    const glint = one('.glint',svg);
+    const lines = all('.stroke',svg).map(group => {
+      const path = one('.silk',group);
+      return {group,path,len:path.getTotalLength(),spark:one('.spark',group)};
+    });
+    let previous = -1;
+    return progress => {
+      progress = clip(progress);
+      if(previous === progress)return;
+      previous = progress;
+      glint.setAttribute('opacity',0);
+      lines.forEach(({group,path,len,spark},side)=>{
+        // Pause briefly between the two sweeps.
+        const t = progress===1 ? 1 : clip((progress - side * .535)/.465);
+        const pos = .32*t + .68*smooth(t);
+        group.setAttribute('stroke-dashoffset',100*(1-pos));
+        group.setAttribute('opacity',t ? 1 : 0);
+        const glow = smooth(t/.14)*smooth((1-t)/.19);
+        spark.setAttribute('opacity',glow);
+        spark.setAttribute('stroke-dashoffset',13-100*pos);
+        if(!glow)return;
+        const point = path.getPointAtLength(len*pos);
+        glint.setAttribute('opacity',glow);
+        glint.setAttribute('transform',`translate(${point.x} ${point.y})`);
+      });
+    };
+  }
+  const film = makeSketch(one('.sketch',macro));
+  const tabs = all('.sketch',eye).map(makeSketch);
+  let focusSeen = false, inHero = false, inFocus = false;
+  let start = null, inkFrame = 0, driver = null;
+  function draw(now){
+    inkFrame = 0;
+    if(!kinetic || document.hidden)return;
+    let active = false;
+    if(inHero){
+      if(!driver || driver.playState==='idle')driver = macro.getAnimations?.()[0];
+      if(driver){
+        const ms = driver.currentTime % driver.effect.getTiming().duration;
+        if(ms > 4350 && ms < 11100)film((ms-5360)/3820);
+        active = true;
+      }
+    }
+    if(inFocus && start !== null){
+      const p = clip((now-start)/3100);
+      tabs[Number(area.dataset.active)](p);
+      if(p<1)active = true;
+      else start = null;
+    }
+    if(active)requestInk();
+  }
+  function requestInk(){
+    if(!inkFrame && kinetic && !document.hidden)inkFrame=requestAnimationFrame(draw);
+  }
+  function trace(){
+    if(!inFocus || !kinetic)return;
+    tabs[Number(area.dataset.active)](0);
+    focusSeen = true;
+    start = performance.now();
+    requestInk();
+  }
+  new MutationObserver(trace).observe(area,{attributes:true,attributeFilter:['data-active']});
+  if('IntersectionObserver' in window){
+    const observer = new IntersectionObserver(entries=>{
+      for(const e of entries){
+        if(e.target===hero)inHero=e.isIntersecting;
+        else {
+          // Start once the lower lid itself is on screen. Rearm only after a full exit.
+          const ready = e.intersectionRect.height >= Math.min(.77*e.boundingClientRect.height, .58*innerHeight);
+          inFocus = e.isIntersecting && (inFocus || ready);
+          if(inFocus && !focusSeen)trace();
+          if(!e.isIntersecting){
+            focusSeen=false;
+            tabs.forEach(paint=>paint(kinetic ? 0 : 1));
+            start=null;
+          }
+        }
+      }
+      requestInk();
+    },{threshold:[0,.3,.5,.78,1]});
+    observer.observe(eye);
+    observer.observe(hero);
+  }
+
+  function syncGlow(){
+    kinetic = canMove() && 'IntersectionObserver' in window;
+    if(!kinetic){
+      driver=null;
+      start=null;
+      tabs.forEach(paint=>paint(1));
+      film(1);
+      return;
+    }
+    if(!inFocus)tabs.forEach(paint=>paint(0));
+    else if(!focusSeen)trace();
+    requestInk();
+  }
+  addEventListener('pageshow',syncGlow);
+  document.addEventListener('visibilitychange',syncGlow);
+  calm.addEventListener('change',syncGlow);
+  connection?.addEventListener?.('change',syncGlow);
+  syncGlow();
+})();

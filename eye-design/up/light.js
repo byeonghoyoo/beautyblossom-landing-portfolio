@@ -6,97 +6,8 @@
   const smooth = n => (n = clip(n), n*n*(3-2*n));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const network = navigator.connection;
-  const hero = query('.hero'), macro = query('.macro'), area = query('#focus');
-  const eye = query('.eye',area);
+  const hero = query('.hero');
   let kinetic = false;
-
-  function makeSketch(svg){
-    const upper = svg.dataset.lid === '1';
-    const stylus = query('.stylus',svg);
-    const lines = list('.stroke',svg).map(group => {
-      const path = query('.silk',group);
-      return {group,path,len:path.getTotalLength(),spark:query('.spark',group)};
-    });
-    let previous = -1;
-    return progress => {
-      progress = clip(progress);
-      if(previous === progress)return;
-      previous = progress;
-      stylus.setAttribute('opacity',0);
-      lines.forEach(({group,path,len,spark},side)=>{
-        // Leave a beat to lift the pencil before changing sides.
-        const t = progress===1 ? 1 : clip((progress - side * .535)/.465);
-        const pos = .32*t + .68*smooth(t);
-        group.setAttribute('stroke-dashoffset',100*(1-pos));
-        group.setAttribute('opacity',t ? 1 : 0);
-        const glow = smooth(t/.14)*smooth((1-t)/.19);
-        spark.setAttribute('opacity',glow);
-        spark.setAttribute('stroke-dashoffset',13-100*pos);
-        if(!glow)return;
-        const point = path.getPointAtLength(len*pos);
-        const tilt = upper ? -42+13*pos : 21+31*pos;
-        const angle = side ? 180-tilt : tilt;
-        stylus.setAttribute('opacity',smooth(t/.11)*smooth((1-t)/.11));
-        stylus.setAttribute('transform',`translate(${point.x} ${point.y}) rotate(${angle})`);
-      });
-    };
-  }
-  const film = makeSketch(query('.sketch',macro));
-  const tabs = list('.sketch',eye).map(makeSketch);
-  let focusSeen = false, inHero = false, inFocus = false;
-  let start = null, inkFrame = 0, driver = null;
-  function draw(now){
-    inkFrame = 0;
-    if(!kinetic || document.hidden)return;
-    let active = false;
-    if(inHero){
-      if(!driver || driver.playState==='idle')driver = macro.getAnimations?.()[0];
-      if(driver){
-        const ms = driver.currentTime % driver.effect.getTiming().duration;
-        if(ms > 4350 && ms < 11100)film((ms-5360)/3820);
-        active = true;
-      }
-    }
-    if(inFocus && start !== null){
-      const p = clip((now-start)/3100);
-      tabs[Number(area.dataset.active)](p);
-      if(p<1)active = true;
-      else start = null;
-    }
-    if(active)requestInk();
-  }
-  function requestInk(){
-    if(!inkFrame && kinetic && !document.hidden)inkFrame=requestAnimationFrame(draw);
-  }
-  function trace(){
-    if(!inFocus || !kinetic)return;
-    tabs[Number(area.dataset.active)](0);
-    focusSeen = true;
-    start = performance.now();
-    requestInk();
-  }
-  new MutationObserver(trace).observe(area,{attributes:true,attributeFilter:['data-active']});
-  if('IntersectionObserver' in window){
-    const observer = new IntersectionObserver(entries=>{
-      for(const e of entries){
-        if(e.target===hero)inHero=e.isIntersecting;
-        else {
-          // Start once the lower lid itself is on screen. Rearm only after a full exit.
-          const ready = e.intersectionRect.height >= Math.min(.77*e.boundingClientRect.height, .58*innerHeight);
-          inFocus = e.isIntersecting && (inFocus || ready);
-          if(inFocus && !focusSeen)trace();
-          if(!e.isIntersecting){
-            focusSeen=false;
-            if(start!==null)tabs.forEach(paint=>paint(1));
-            start=null;
-          }
-        }
-      }
-      requestInk();
-    },{threshold:[0,.3,.5,.78,1]});
-    observer.observe(eye);
-    observer.observe(hero);
-  }
 
   // Preserve real words, spaces, break points and the title's accessible name.
   const headings = list('main .display').map(el=>{
@@ -181,16 +92,10 @@
     kinetic=!reduce.matches && !network?.saveData && 'IntersectionObserver' in window;
     document.body.classList.toggle('kinetic',kinetic);
     if(!kinetic){
-      driver=null;
-      start=null;
-      tabs.forEach(paint=>paint(1));
-      film(1);
       arc.setAttribute('stroke-dashoffset',0);
       flare.setAttribute('transform','scale(0)');
     }else{
-      if(inFocus && !focusSeen)trace();
       requestScroll();
-      requestInk();
     }
   }
   addEventListener('scroll',requestScroll,{passive:true});
