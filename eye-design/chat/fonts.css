@@ -1,0 +1,15 @@
+@font-face{font-family:BBChatGmarket;font-style:normal;font-weight:500;font-display:swap;src:url(medium.woff2) format("woff2")}
+@font-face{font-family:BBChatGmarket;font-style:normal;font-weight:700;font-display:swap;src:url(bold.woff2) format("woff2")}
+/* On compact screens, let the in-hero headset take over until it scrolls away. */
+.hero [data-bb-chat] svg{width:20px;height:20px;display:none}
+@media(max-width:760px){
+  .hero .actions [data-bb-chat]{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(165deg,#d94378,#c2255c);box-shadow:0 4px 0 #931945,0 9px 16px -7px #76164085,inset 0 2px 0 #ffffff66,inset 0 -5px 9px #76164042;color:white;border:0;border-radius:100px;min-height:50px;white-space:nowrap;padding:0 16px;font-size:14px;font-weight:700;transition:transform .2s,box-shadow .2s}
+  .hero .actions [data-bb-chat]:active{transform:translateY(3px);box-shadow:0 1px 0 #931945,inset 0 3px 7px #76164058}
+  .hero [data-bb-chat] svg{display:block;flex:none}
+  .hero-copy .actions{gap:12px}
+}
+@media(max-width:359px){
+  .hero .actions [data-bb-chat]{font-size:13px;gap:5px;padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){.hero .actions [data-bb-chat]{transition:none}}
+html:has(body>bb-consultation[data-open]){overflow:hidden;scrollbar-gutter:stable}
