@@ -2,6 +2,7 @@
   'use strict';
   if(document.querySelector('bb-consultation') || !window.HTMLDialogElement?.prototype.showModal)return;
   const assets=new URL('.',document.currentScript.src);
+  // Public website channel identifiers, verified against chat.beautyblossom.kr.
   const labels={
     "ko": {
       "name": "한국어",
@@ -9,26 +10,17 @@
       "brand": "뷰티블라썸",
       "title": "실시간 상담",
       "status": "온라인 상담",
-      "greeting": "안녕하세요, 뷰티블라썸입니다 🌸",
+      "greeting": "안녕하세요, 뷰티블라썸입니다🌸",
       "help": "무엇이든 편하게 물어보세요",
-      "ask": "어떤 시술이 궁금하세요?",
-      "topics": [
-        "눈밑 지방",
-        "윗눈두덩",
-        "눈가 리프팅",
-        "보톡스",
-        "필러",
-        "아직 모르겠어요"
-      ],
-      "start": "대화 시작",
-      "other": "메신저로 문의하기",
-      "hint": "확인하는 대로 답변드립니다",
       "close": "닫기",
       "language": "상담 언어",
-      "copy": "문의 문구 복사",
-      "copied": "복사했어요. 상담창에 붙여 넣어 주세요.",
-      "question": "{t} 상담을 받고 싶어요.",
-      "unsure": "어떤 시술이 저에게 맞을지 상담받고 싶어요."
+      "placeholder": "메시지를 입력해 주세요",
+      "send": "보내기",
+      "error": "메시지를 보내지 못했습니다. 다시 시도해 주세요.",
+      "privacy": "보내 주신 내용은 상담 답변을 위해 저장됩니다.",
+      "privacyLink": "개인정보처리방침",
+      "hint": "확인하는 대로 답변드립니다",
+      "inbox": "hipEfshGY25nrgs7YJpdh5Se"
     },
     "en": {
       "name": "English",
@@ -38,24 +30,15 @@
       "status": "Online consultation",
       "greeting": "Hi, welcome to Beauty Blossom 🌸",
       "help": "How can we help you?",
-      "ask": "What would you like to ask about?",
-      "topics": [
-        "Under-eye bags",
-        "Upper eyelids",
-        "Eye lifting",
-        "Botox",
-        "Fillers",
-        "Not sure yet"
-      ],
-      "start": "Start chat",
-      "other": "Message us on",
-      "hint": "We’ll reply as soon as we can.",
       "close": "Close",
       "language": "Chat language",
-      "copy": "Copy question",
-      "copied": "Copied. Paste it in the chat.",
-      "question": "I’d like to ask about {t}.",
-      "unsure": "I’d like help choosing a treatment."
+      "placeholder": "Type your message",
+      "send": "Send",
+      "error": "Your message could not be sent. Please try again.",
+      "privacy": "Messages you send are stored to answer your inquiry.",
+      "privacyLink": "Privacy policy",
+      "hint": "We reply as soon as we can · English available",
+      "inbox": "EA2RRjWopC8fuxVY4VtF7JWQ"
     },
     "jp": {
       "name": "日本語",
@@ -65,24 +48,15 @@
       "status": "オンライン相談",
       "greeting": "こんにちは 🌸",
       "help": "お気軽にご相談ください。",
-      "ask": "気になるお悩みや施術はありますか？",
-      "topics": [
-        "目の下のふくらみ",
-        "上まぶた",
-        "目元のリフトアップ",
-        "ボトックス",
-        "ヒアルロン酸注入",
-        "まだ決めていない"
-      ],
-      "start": "チャットを始める",
-      "other": "メッセージで相談する",
-      "hint": "確認でき次第、お返事いたします。",
       "close": "閉じる",
       "language": "相談言語",
-      "copy": "相談文をコピー",
-      "copied": "コピーしました。チャットに貼り付けてください。",
-      "question": "{t}について相談したいです。",
-      "unsure": "自分に合う施術について相談したいです。"
+      "placeholder": "メッセージを入力してください",
+      "send": "送信",
+      "error": "送信できませんでした。もう一度お試しください。",
+      "privacy": "送信いただいた内容はご相談のために保存されます。",
+      "privacyLink": "プライバシーポリシー",
+      "hint": "確認でき次第お返事します・日本語対応",
+      "inbox": "AHtjqXAwLjWL1iBSqQrYQ7YR"
     },
     "cn": {
       "name": "简体中文",
@@ -92,24 +66,15 @@
       "status": "在线客服",
       "greeting": "您好，欢迎来到丽朵皮肤科 🌸",
       "help": "有什么问题都可以问我们。",
-      "ask": "您想了解什么？",
-      "topics": [
-        "眼袋",
-        "上眼睑",
-        "眼周提升",
-        "肉毒素",
-        "玻尿酸填充",
-        "还没想好"
-      ],
-      "start": "开始咨询",
-      "other": "其他咨询方式",
-      "hint": "我们会尽快回复您。",
       "close": "关闭",
       "language": "咨询语言",
-      "copy": "复制咨询内容",
-      "copied": "已复制，请粘贴到聊天框。",
-      "question": "我想咨询{t}。",
-      "unsure": "我想咨询一下自己适合什么项目。"
+      "placeholder": "请输入消息",
+      "send": "发送",
+      "error": "消息发送失败，请重试。",
+      "privacy": "您发送的内容将被保存，用于回复您的咨询。",
+      "privacyLink": "隐私政策",
+      "hint": "我们会尽快回复・可用中文咨询",
+      "inbox": "xQxV6G5hRxFYfryN3ufcgh1X"
     },
     "tw": {
       "name": "繁體中文（台灣）",
@@ -119,24 +84,15 @@
       "status": "線上客服",
       "greeting": "您好，歡迎來到麗朵皮膚科 🌸",
       "help": "有任何問題都可以問我們。",
-      "ask": "想了解哪個部位或療程呢？",
-      "topics": [
-        "眼袋",
-        "上眼皮",
-        "眼周拉提",
-        "肉毒桿菌",
-        "玻尿酸填充",
-        "還沒決定"
-      ],
-      "start": "開始諮詢",
-      "other": "其他聯絡方式",
-      "hint": "我們會盡快回覆您。",
       "close": "關閉",
       "language": "諮詢語言",
-      "copy": "複製諮詢內容",
-      "copied": "已複製，請貼到聊天室。",
-      "question": "我想諮詢{t}。",
-      "unsure": "想請問有哪些療程適合我？"
+      "placeholder": "請輸入訊息",
+      "send": "傳送",
+      "error": "訊息傳送失敗，請再試一次。",
+      "privacy": "您傳送的內容會被保存，用於回覆您的諮詢。",
+      "privacyLink": "隱私權政策",
+      "hint": "我們會盡快回覆・可用中文諮詢",
+      "inbox": "yN1MfkXNnrM9C4sqCGTgEc8C"
     },
     "th": {
       "name": "ภาษาไทย",
@@ -146,24 +102,15 @@
       "status": "ปรึกษาออนไลน์",
       "greeting": "สวัสดีค่ะ ยินดีต้อนรับสู่ Beauty Blossom 🌸",
       "help": "สอบถามเราได้เลยค่ะ",
-      "ask": "สนใจปรึกษาเรื่องไหนคะ",
-      "topics": [
-        "ถุงใต้ตา",
-        "เปลือกตาบน",
-        "ยกกระชับรอบดวงตา",
-        "โบท็อกซ์",
-        "ฟิลเลอร์",
-        "ยังไม่แน่ใจ"
-      ],
-      "start": "เริ่มแชต",
-      "other": "ติดต่อผ่านช่องทางอื่น",
-      "hint": "เราจะรีบตอบกลับนะคะ",
       "close": "ปิด",
       "language": "ภาษาที่ใช้ปรึกษา",
-      "copy": "คัดลอกข้อความ",
-      "copied": "คัดลอกแล้ว วางในช่องแชตได้เลย",
-      "question": "สนใจปรึกษาเรื่อง{t}ค่ะ",
-      "unsure": "อยากปรึกษาว่าหัตถการไหนเหมาะกับฉันค่ะ"
+      "placeholder": "พิมพ์ข้อความ",
+      "send": "ส่ง",
+      "error": "ส่งข้อความไม่สำเร็จ กรุณาลองอีกครั้ง",
+      "privacy": "ข้อความที่คุณส่งจะถูกเก็บไว้เพื่อใช้ตอบคำถามของคุณ",
+      "privacyLink": "นโยบายความเป็นส่วนตัว",
+      "hint": "เราจะตอบกลับโดยเร็วที่สุดค่ะ",
+      "inbox": "LQEp6EhaGdVZ8TrKRsJnbEbu"
     },
     "hk": {
       "name": "繁體中文（香港）",
@@ -173,24 +120,15 @@
       "status": "網上諮詢",
       "greeting": "你好，歡迎嚟到 Beauty Blossom 🌸",
       "help": "有咩想問都可以同我哋傾。",
-      "ask": "想了解邊個部位或療程？",
-      "topics": [
-        "眼袋",
-        "上眼皮",
-        "眼周提升",
-        "肉毒桿菌",
-        "透明質酸填充",
-        "仲未決定"
-      ],
-      "start": "開始對話",
-      "other": "其他聯絡方式",
-      "hint": "我哋會盡快回覆你。",
       "close": "關閉",
       "language": "對話語言",
-      "copy": "複製查詢內容",
-      "copied": "已複製，請貼到對話框。",
-      "question": "我想了解{t}。",
-      "unsure": "我想了解有咩療程適合我。"
+      "placeholder": "請輸入訊息",
+      "send": "傳送",
+      "error": "訊息傳送失敗，請再試一次。",
+      "privacy": "你傳送的內容會被保存，用於回覆你的查詢。",
+      "privacyLink": "私隱政策",
+      "hint": "我們會盡快回覆・可用中文查詢",
+      "inbox": "zkbxcJHMAXC3ZZDo4EuHKouC"
     },
     "vn": {
       "name": "Tiếng Việt",
@@ -200,24 +138,15 @@
       "status": "Tư vấn trực tuyến",
       "greeting": "Beauty Blossom xin chào bạn 🌸",
       "help": "Bạn cần tư vấn gì ạ?",
-      "ask": "Bạn quan tâm đến vấn đề nào?",
-      "topics": [
-        "Bọng mắt",
-        "Mí trên",
-        "Nâng cơ vùng mắt",
-        "Botox",
-        "Filler",
-        "Chưa quyết định"
-      ],
-      "start": "Bắt đầu chat",
-      "other": "Liên hệ qua ứng dụng",
-      "hint": "Chúng tôi sẽ phản hồi sớm nhất có thể.",
       "close": "Đóng",
       "language": "Ngôn ngữ tư vấn",
-      "copy": "Sao chép câu hỏi",
-      "copied": "Đã sao chép. Hãy dán vào khung chat.",
-      "question": "Tôi muốn được tư vấn về {t}.",
-      "unsure": "Tôi muốn được tư vấn để chọn liệu trình phù hợp."
+      "placeholder": "Nhập tin nhắn",
+      "send": "Gửi",
+      "error": "Không gửi được tin nhắn. Vui lòng thử lại.",
+      "privacy": "Nội dung bạn gửi sẽ được lưu lại để trả lời yêu cầu tư vấn.",
+      "privacyLink": "Chính sách bảo mật",
+      "hint": "Chúng tôi sẽ trả lời sớm nhất có thể · Tư vấn bằng tiếng Việt",
+      "inbox": "ZTMCVG9S8WiBWLK6Lc3JKntM"
     }
   };
   const codes=Object.keys(labels);
@@ -234,12 +163,6 @@
   const root=host.attachShadow({mode:'open'});
   const q=selector=>root.querySelector(selector);
   const a11y='target="_blank" rel="noopener noreferrer"';
-  const services=[
-    ['kakao','카카오톡','https://pf.kakao.com/_yrHCn'],
-    ['line','LINE',null],
-    ['whatsapp','WhatsApp','https://wa.me/821072157511']
-  ];
-  const line={jp:'https://lin.ee/TN3UkVE',tw:'https://lin.ee/94G9Vj9',th:'https://lin.ee/xjTYItX'};
   root.innerHTML=`
     <button type="button" class="bbw-launcher" aria-haspopup="dialog" aria-controls="bbw-dialog" data-press>
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4.2 14v-2.3a7.8 7.8 0 0 1 15.6 0V14"/><path d="M19.6 17.6c0 2-1.7 3.2-4.2 3.2"/><g fill="#fff" stroke="none"><rect x="2.4" y="11.8" width="5" height="7.4" rx="2.3"/><rect x="16.6" y="11.8" width="5" height="7.4" rx="2.3"/><rect x="10.6" y="19" width="5.6" height="3.6" rx="1.8"/></g></svg><b></b>
@@ -253,119 +176,223 @@
             </svg>
             <select>${codes.map(k=>`<option lang="${labels[k].lang}" value="${k}">${labels[k].name}</option>`).join('')}</select>
           </label>
-          <i class="bbw-heart" aria-hidden="true"></i>
+          <i class="bbw-mini" aria-hidden="true"></i>
           <h2 id="bbw-title"><span></span> <b></b></h2>
           <p class="bbw-status"><i></i><span></span></p>
           <button type="button" data-press autofocus class="bbw-x clay-round clay-round--sm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
         </header>
-        <i class="bbw-cloud bbw-cloud--l" aria-hidden="true"></i><i class="bbw-cloud bbw-cloud--r" aria-hidden="true"></i>
-        <div class="bbw-stagebox"><div class="bbw-char"><img width="972" height="1040" alt=""></div></div>
+
         <div class="bbw-card">
-          <div class="bbw-view">
-            <p class="bbw-greet"><b></b><span></span></p>
-            <p class="bbw-q" id="bbw-question"></p>
-            <div class="bbw-chips" role="group" aria-labelledby="bbw-question"></div>
-            <div class="bbw-context" hidden>
-              <button type="button"></button><span role="status"></span><input hidden readonly>
-            </div>
-            <a class="clay-btn" data-press data-act="start" ${a11y}></a>
-            <div class="bbw-or"></div>
-            <div class="bbw-msgr">
-              ${services.map(([id,name,url])=>{
-                const tag=url?'a':'button';
-                const action=url?`href="${url}" ${a11y}`:'type="button" aria-controls="line-links" aria-expanded="false"';
-                return `<${tag} ${action} class="clay-round" data-press aria-label="${name}"><img data-src="${id}.webp" width="30" height="30" alt=""></${tag}>`;
-              }).join('')}
-            </div>
-            <div class="bbw-line" id="line-links" hidden>
-             ${Object.keys(line).map(k=>`<a lang="${labels[k].lang}" href="${line[k]}" ${a11y}>${labels[k].name}</a>`).join('')}
-            </div>
-            <p class="bbw-hint"></p>
-          </div>
+          <div class="bbw-msgs" role="log" aria-live="polite" tabindex="0"></div>
+          <div class="bbw-feedback" role="status" hidden><span></span> <a target="_blank" rel="noopener noreferrer"></a></div>
+          <form class="bbw-compose" autocomplete="off">
+            <textarea rows="1" maxlength="2000" required></textarea>
+            <button class="clay-btn bbw-send" data-press type="submit" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.6 22 12 3 20.4V14l12-2-12-2z"/></svg>
+            </button>
+          </form>
+          <p class="bbw-privacy"><span></span> <a href="https://global.beautyblossom.kr/privacy" target="_blank" rel="noopener noreferrer"></a></p>
         </div>
       </section>
     </dialog>`;
 
-  const dialog=q('dialog'), panel=q('.bbw-panel'), launcher=q('.bbw-launcher'), char=q('.bbw-char');
-  const select=q('select'), start=q('[data-act=start]'), chips=q('.bbw-chips');
-  const copy=q('.bbw-context button'), fallback=q('.bbw-context input'), result=q('[role=status]');
-  const lineButton=q('.bbw-msgr button'), links=q('#line-links');
+  const dialog=q('dialog'), panel=q('.bbw-panel'), launcher=q('.bbw-launcher');
+  const select=q('select'), form=q('form'), input=q('textarea'), send=q('.bbw-send');
+  const log=q('.bbw-msgs'), feedback=q('.bbw-feedback');
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
-  let selected=-1, opener, timer, ready=false;
-  function setText(selector,value){q(selector).textContent=value}
-  function resetCopy(){
-    result.textContent='';
-    fallback.hidden=true;
-    copy.hidden=false;
-    q('.bbw-context').hidden=selected<0;
-    Array.from(chips.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(selected===i)));
-  }
-  function render(){
-    const k=select.value, l=labels[k];
+  const touch=matchMedia('(pointer: coarse)');
+  // Keep visitor IDs and conversation history off shared-origin persistent storage.
+  const sessions=new Map();
+  let active, pollTimer;
+  const text=(selector,value)=>{q(selector).textContent=value};
+  const korean={ko:'한국',en:'영어',jp:'일본',cn:'중국',tw:'대만',th:'태국',hk:'홍콩',vn:'베트남'};
+
+  function switchLanguage(){
+    const key=select.value, l=labels[key];
+    if(!l)return;
+    if(active)active.draft=input.value;
+    clearTimeout(pollTimer);
+    if(!sessions.has(key)){
+      sessions.set(key,{key,l,messages:new Map(),draft:'',sending:false,reading:false,activity:Date.now()});
+    }
+    active=sessions.get(key);
     host.lang=l.lang;
-    setText('.bbw-launcher b',l.title);
-    setText('#bbw-title span',l.brand);
-    setText('#bbw-title b',l.title);
-    setText('.bbw-status span',l.status);
-    setText('.bbw-greet b',l.greeting);
-    setText('.bbw-greet span',l.help);
-    setText('.bbw-q',l.ask);
-    setText('.bbw-or',l.other);
-    setText('.bbw-hint',l.hint);
+    text('.bbw-launcher b',l.title);
+    text('#bbw-title span',l.brand);
+    text('#bbw-title b',l.title);
+    text('.bbw-status span',l.status);
+    text('.bbw-privacy span',l.privacy);
+    text('.bbw-privacy a',l.privacyLink);
+    text('.bbw-feedback a',l.title+' ↗');
+    q('.bbw-feedback a').href=linkFor(key);
+    for(const a of heroLinks)a.href=linkFor(key);
     q('.bbw-x').setAttribute('aria-label',l.close);
     select.setAttribute('aria-label',l.language);
-    copy.textContent=l.copy;
-    fallback.setAttribute('aria-label',l.copy);
-    start.textContent=l.start;
-    start.href=linkFor(k);
-    for(const a of heroLinks)a.href=start.href;
-    chips.replaceChildren(...l.topics.map(t=>{
-      const b=document.createElement('button');
-      b.type='button'; b.className='clay-chip'; b.dataset.press=''; b.textContent=t;
-      return b;
-    }));
-    resetCopy();
-    q('.bbw-card').scrollTop=0;
+    send.setAttribute('aria-label',l.send);
+    input.setAttribute('aria-label',l.placeholder);
+    input.placeholder=l.placeholder;
+    input.value=active.draft;
+    log.setAttribute('aria-label',l.title);
+    log.replaceChildren();
+    appendBubble(false,l.greeting+'\n'+l.help,l.hint);
+    for(const msg of active.messages.values())display(msg);
+    updateForm();
+    log.scrollTop=log.scrollHeight;
+    refresh(active);
   }
-  select.value=locale;
-  render();
-  select.addEventListener('change',render);
-  function hop(){
-    if(calm.matches)return;
-    char.classList.remove('is-hop');
-    void char.offsetWidth;
-    char.classList.add('is-hop');
+
+  function appendBubble(mine,content,hint,attachments=[]){
+    const row=document.createElement('div');
+    row.className='bbw-row bbw-row--'+(mine?'me':'them');
+    if(!mine)row.append(document.createElement('i'));
+    const bubble=document.createElement('div');
+    bubble.className='bbw-bubble';
+    function link(href,title){
+      const a=document.createElement('a');
+      a.href=href;
+      a.target='_blank';
+      a.rel='noopener noreferrer';
+      a.textContent=title;
+      bubble.append(a);
+    }
+    for(const part of String(content||'').split(/(https?:\/\/[^\s]+)/g)){
+      if(/^https?:\/\//.test(part))link(part,part);
+      else bubble.append(part);
+    }
+    for(const file of attachments||[]){
+      if(/^https:\/\//.test(file?.data_url||''))link(file.data_url,'📎 '+(file.file_type||'')+' ↗');
+    }
+    if(hint){
+      const note=document.createElement('small');
+      note.textContent=hint;
+      bubble.append(note);
+    }
+    row.append(bubble);
+    log.append(row);
   }
-  chips.addEventListener('click',e=>{
-    const b=e.target.closest('button');
-    if(!b)return;
-    const index=Array.from(chips.children).indexOf(b);
-    selected=selected===index?-1:index;
-    resetCopy();
-    if(selected>=0)hop();
-  });
-  copy.addEventListener('click',async()=>{
-    const l=labels[select.value], index=selected;
-    const message=index===l.topics.length-1?l.unsure:l.question.replace('{t}',l.topics[index]);
+  function display(m){appendBubble(m.message_type===0,m.content,null,m.attachments)}
+  function receive(s,list){
+    const stick=log.scrollHeight-log.clientHeight-log.scrollTop<64;
+    for(const m of list.sort((a,b)=>a.created_at-b.created_at||a.id-b.id)){
+      if(!m.id||m.private||s.messages.has(m.id)||![0,1].includes(m.message_type))continue;
+      if(!m.content&&!m.attachments?.length)continue;
+      s.messages.set(m.id,m);
+      s.activity=Date.now();
+      if(active===s)display(m);
+    }
+    if(active===s&&stick)log.scrollTop=log.scrollHeight;
+  }
+  function updateForm(){
+    send.disabled=active.sending||!input.value.trim();
+    input.readOnly=active.sending;
+    send.setAttribute('aria-busy',String(active.sending));
+    send.classList.toggle('is-fly',active.sending);
+    feedback.hidden=!active.error&&!active.loadFailed;
+    q('.bbw-status i').classList.toggle('offline',!!active.loadFailed);
+    text('.bbw-feedback span',active.error||'');
+    input.style.height='auto';
+    input.style.height=Math.min(input.scrollHeight,100)+'px';
+  }
+  async function request(s,path,body){
+    const abort=new AbortController(), timeout=setTimeout(()=>abort.abort(),15000);
     try{
-      await navigator.clipboard.writeText(message);
-      if(l!==labels[select.value]||index!==selected)return;
-      copy.hidden=true;
-      result.textContent=l.copied;
-    }catch{
-      if(l!==labels[select.value]||index!==selected)return;
-      fallback.value=message;
-      fallback.hidden=false;
-      fallback.focus();
-      fallback.select();
+      const url='https://app.chatwoot.com/public/api/v1/inboxes/'+s.l.inbox+path;
+      const res=await fetch(url,{
+        method:body?'POST':'GET',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+        headers:body?{'Content-Type':'application/json'}:undefined,
+        body:body?JSON.stringify(body):undefined,signal:abort.signal
+      });
+      if(!res.ok)throw Object.assign(new Error('chat'),{status:res.status});
+      return await res.json();
+    }finally{clearTimeout(timeout)}
+  }
+  const pathFor=s=>'/contacts/'+encodeURIComponent(s.src)+'/conversations';
+  const messagesPath=s=>pathFor(s)+'/'+encodeURIComponent(s.conv)+'/messages';
+  const visible=s=>active===s&&dialog.open&&!document.hidden;
+  function schedule(s){
+    if(!visible(s)||!s.conv||s.sending||s.reading)return;
+    clearTimeout(pollTimer);
+    pollTimer=setTimeout(()=>refresh(s),Date.now()-s.activity<300000?3000:15000);
+  }
+  async function refresh(s){
+    if(!visible(s)||!s.conv||s.sending||s.reading)return;
+    s.reading=true;
+    const id=s.conv;
+    try{
+      const list=await request(s,messagesPath(s));
+      if(s.conv!==id)return;
+      receive(s,list);
+      s.loadFailed=false;
+    }catch(err){
+      if(s.conv===id&&!s.sending){
+        if(err.status===404){s.src=null;s.conv=null}
+        s.loadFailed=true;
+      }
+    }finally{
+      s.reading=false;
+      if(s===active){
+        q('.bbw-status i').classList.toggle('offline',!!s.loadFailed);
+        if(!s.error)feedback.hidden=!s.loadFailed;
+      }
+      schedule(s);
+    }
+  }
+  function visitorName(key){
+    const kst=new Date(Date.now()+9*3600000).toISOString();
+    return korean[key]+' '+kst.slice(5,10).replace('-','/')+' '+kst.slice(11,16)+' · 홈페이지';
+  }
+  async function deliver(s,content){
+    const custom_attributes={entry:'chat_link',lang:s.key};
+    if(!s.src){
+      const person=await request(s,'/contacts',{name:visitorName(s.key),avatar_url:'https://global.beautyblossom.kr/icons/flags/'+s.key+'.png',custom_attributes});
+      if(!person.source_id)throw Error('contact');
+      s.src=person.source_id;
+    }
+    if(!s.conv){
+      const conversation=await request(s,pathFor(s),{custom_attributes});
+      if(!conversation.id)throw Error('conversation');
+      s.conv=conversation.id;
+    }
+    const message=await request(s,messagesPath(s),{content});
+    if(!message.id)throw Error('message');
+    receive(s,[{id:message.id,content,message_type:0}]);
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const s=active, content=input.value.trim();
+    if(!dialog.open||!content||s.sending||content.length>2000)return;
+    clearTimeout(pollTimer);
+    s.sending=true;
+    s.error='';
+    s.draft=input.value;
+    updateForm();
+    try{
+      await deliver(s,content);
+      s.draft='';
+      s.loadFailed=false;
+      if(s===active){input.value='';log.scrollTop=log.scrollHeight}
+    }catch(err){
+      if(err.status===404){s.src=null;s.conv=null}
+      s.error=s.l.error;
+    }finally{
+      s.sending=false;
+      if(s===active)updateForm();
+      schedule(s);
     }
   });
-  lineButton.addEventListener('click',()=>{
-    links.hidden=!links.hidden;
-    lineButton.setAttribute('aria-expanded',String(!links.hidden));
-    if(!links.hidden)links.scrollIntoView({block:'nearest'});
+  input.addEventListener('input',updateForm);
+  input.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.shiftKey||touch.matches||e.isComposing||e.keyCode===229)return;
+    e.preventDefault();
+    if(!e.repeat)form.requestSubmit();
   });
-
+  select.value=locale;
+  select.addEventListener('change',switchLanguage);
+  switchLanguage();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)clearTimeout(pollTimer);
+    else refresh(active);
+  });
   const down=new WeakMap();
   function press(el,x,y){
     const box=el.getBoundingClientRect();
@@ -388,41 +415,42 @@
     if(!e.repeat&&(e.key===' '||e.key==='Enter')&&e.target.matches('[data-press]'))press(e.target);
   });
   for(const event of ['pointerup','pointercancel','keyup','blur'])addEventListener(event,release);
-  function open(e){
-    if(!ready||dialog.open||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    opener=e.currentTarget;
-    const pos=opener.getBoundingClientRect();
-    if(!q('.bbw-char img').hasAttribute('src')){
-      q('.bbw-char img').src=new URL('character.webp',assets);
-      for(const img of root.querySelectorAll('[data-src]'))img.src=new URL(img.dataset.src,assets);
-    }
+
+  function resizePanel(){
+    if(!dialog.open)return;
+    const vv=window.visualViewport;
+    panel.style.setProperty('--space',(vv?.height||innerHeight)+'px');
+    panel.style.setProperty('--keyboard',Math.max(0,innerHeight-(vv?.height||innerHeight)-(vv?.offsetTop||0))+'px');
+  }
+  window.visualViewport?.addEventListener('resize',resizePanel);
+  window.visualViewport?.addEventListener('scroll',resizePanel);
+  launcher.addEventListener('click',()=>{
+    if(dialog.open)return;
+    const pos=launcher.getBoundingClientRect();
     host.setAttribute('data-open','');
     dialog.showModal();
-    q('.bbw-card').scrollTop=0;
+    resizePanel();
     panel.style.transformOrigin=`${pos.left+pos.width/2-panel.offsetLeft}px ${pos.top+pos.height/2-panel.offsetTop}px`;
     void panel.offsetWidth;
     panel.classList.add('is-open');
     launcher.classList.remove('is-in');
-    q('.bbw-x').focus({preventScroll:true});
-    timer=setTimeout(hop,620);
-  }
+    updateForm();
+    log.scrollTop=log.scrollHeight;
+    if(!touch.matches)input.focus({preventScroll:true});
+    refresh(active);
+  });
   function close(){
     if(!dialog.open)return;
-    clearTimeout(timer);
+    clearTimeout(pollTimer);
     panel.classList.remove('is-open');
     launcher.classList.add('is-in');
-    links.hidden=true;
-    lineButton.setAttribute('aria-expanded','false');
     host.removeAttribute('data-open');
     dialog.close();
-    opener?.focus({preventScroll:true});
+    launcher.focus({preventScroll:true});
   }
   q('.bbw-x').addEventListener('click',close);
   dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
   dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
-  launcher.addEventListener('click',open);
-  for(const a of heroLinks)a.addEventListener('click',open);
 
   // Scroll displacement is expressed in CSS pixels and decays with elapsed time.
   let lastY=scrollY, lag=0, frame=0, lastTick=0;
@@ -460,16 +488,14 @@
   },{passive:true});
   const sheet=document.createElement('link');
   sheet.rel='stylesheet';
-  sheet.href=new URL('widget.css?v=1',assets);
+  sheet.href=new URL('widget.css?v=2',assets);
   sheet.onload=()=>{
     host.hidden=false;
-    ready=true;
     for(const a of heroLinks){
       const icon=q('.bbw-launcher svg').cloneNode(true);
       icon.setAttribute('width','20');
       icon.setAttribute('height','20');
       a.prepend(icon);
-      a.setAttribute('aria-haspopup','dialog');
     }
     dock();
     addEventListener('resize',dock);
